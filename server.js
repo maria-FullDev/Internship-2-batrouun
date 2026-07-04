@@ -1,7 +1,8 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
-const projectRoutes = require('./routes/projectRoutes'); // Import routes
+const projectRoutes = require('./routes/projectRoutes');
+const authRoutes = require('./routes/authRoutes'); // 1. Import Auth Routes
 
 dotenv.config();
 const app = express();
@@ -14,8 +15,9 @@ mongoose.connect(MONGODB_URI)
     .then(() => console.log('🍃 MongoDB connected smoothly and beautifully!'))
     .catch((err) => console.error('❌ Database connection error:', err.message));
 
-// Link our Project routes to the app instance
+// Link Routes
 app.use('/api/projects', projectRoutes);
+app.use('/api/auth', authRoutes); // 2. Mount Auth Routes
 
 app.get('/api/health', (req, res) => {
     res.json({ status: "success", message: "TaskFlow Backend API is running smoothly!" });
